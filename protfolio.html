@@ -1,0 +1,385 @@
+<!Doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>ApexPlanet Task 4 — Single File Portfolio + Apps</title>
+<style>
+  
+  .bunny{
+    background-image: url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQPV8XvY7CHHCFDn3MPBzAJoXUL2JYb8jYdVQ&s);
+    background-repeat: no-repeat;
+    background-size: 100%;
+  }
+  :root{
+    --accent:#0b84ff;
+    --muted:#666;
+    --card:#fff;
+    --bg:#f6f8fb;
+    --glass: rgba(255,255,255,0.7);
+    --radius:12px;
+    --shadow: 0 6px 20px rgba(8,20,40,0.08);
+    --maxw:1000px;
+  }
+  *{box-sizing:border-box}
+  body{
+    font-family: Inter, system-ui, Arial, sans-serif;
+    margin:0; background:var(--bg); color:#111; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:var(--maxw); margin:28px auto; padding:18px;}
+  header{display:flex;align-items:center;justify-content:space-between; gap:12px; margin-bottom:18px;}
+  .brand{display:flex;align-items:center;gap:12px}
+  .logo{width:48px;height:48px;border-radius:10px;background:var(--accent);display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+  nav ul{list-style:none;padding:0;margin:0;display:flex;gap:10px;flex-wrap:wrap}
+  nav a{display:inline-block;padding:8px 12px;border-radius:10px;text-decoration:none;color:var(--muted)}
+  nav a.active, nav a:hover{background:var(--card); color:var(--accent); box-shadow:var(--shadow)}
+  main{background:linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.9)); padding:20px;border-radius:16px;box-shadow:var(--shadow);}
+  .section{display:none}
+  .section.active{display:block}
+  h1,h2,h3{margin:8px 0}
+  p{color:var(--muted)}
+  footer{margin-top:18px;text-align:center;color:var(--muted)}
+
+  /* ====== Hero ====== */
+  .hero{display:flex;gap:20px;align-items:center;flex-wrap:wrap;height: 320px;}
+  .hero .intro{flex:1;min-width:220px}
+  .hero .cards{display:flex;gap:12px;flex-wrap:wrap}
+  .card{background:var(--card);padding:12px;border-radius:12px;box-shadow:var(--shadow);min-width:160px}
+
+  
+  .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; margin-top:12px}
+
+
+  .todo-app{max-width:700px}
+  .controls{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+  input[type="text"], textarea, select {padding:10px;border-radius:8px;border:1px solid #e3e6ee;width:100%}
+  button{background:var(--accent);color:white;padding:8px 12px;border:none;border-radius:8px;cursor:pointer}
+  button.ghost{background:transparent;color:var(--accent);border:1px solid rgba(11,132,255,0.12)}
+  ul.list{list-style:none;padding:0;margin:0}
+  ul.list li{background:var(--card);padding:10px;border-radius:10px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;box-shadow:var(--shadow)}
+  .meta{color:rgb(72, 61, 61);font-size:13px}
+
+
+  .products-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px}
+  .product{background:var(--card);padding:12px;border-radius:12px;box-shadow:var(--shadow)}
+  .product .title{font-weight:600}
+  .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+
+
+  @media (max-width:700px){
+    header{flex-direction:column;align-items:flex-start}
+    .hero{flex-direction:column;align-items:flex-start}
+    .controls{flex-direction:column}
+  }
+</style>
+</head>
+<body class="bunny">
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">AP</div>
+        <div>
+          <div style="font-weight:700; color: whitesmoke;">Daaka Balnarsavva</div>
+          <div style="font-size:12px;color:whitesmoke;">Frontend Developer • Portfolio</div>
+        </div>
+      </div>
+
+      <nav>
+        <ul id="nav">
+          <li><a href="#" data-target="home" class="active">Home</a></li>
+          <li><a href="#" data-target="about">About</a></li>
+          <li><a href="#" data-target="projects">Projects</a></li>
+          <li><a href="#" data-target="contact">Contact</a></li>
+          <li><a href="#" data-target="todo">To-Do App</a></li>
+          <li><a href="#" data-target="products">Products</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      
+      <section id="home" class="section active">
+        <div class="hero">
+          <div class="intro">
+            <h1 style="color: black;">Hi, I'm Daaka Balnarsavva</h1>
+            <p style="color: rgb(72, 61, 61);">I'm building interactive web pages using HTML, CSS and JavaScript. This single-page demo includes a portfolio, a to-do/notes app (with LocalStorage), and a product listing page (filter & sort).</p>
+            <div style="margin-top:12px">
+              <a href="#" data-target="projects" style="text-decoration:none"><button>See Projects</button></a>
+            </div>
+          </div>
+
+          <div class="cards">
+            <div class="card">
+              <h3>Skills</h3>
+              <p class="meta">HTML • CSS • JavaScript • Responsive Design</p>
+            </div>
+            <div class="card">
+              <h3>Contact</h3>
+              <p class="meta">bunnydaaka@gmail.com</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    
+      <section id="about" class="section">
+        <h2>About Me</h2>
+        <p style="color: rgb(72,61,61);">I am a web developer who enjoys building responsive, accessible and interactive front-end projects. I focus on clean UI, performance, and solid JavaScript.</p>
+      </section>
+
+
+      <section id="projects" class="section">
+        <h2>Projects</h2>
+        <p class="meta">Click to open any project (works without leaving this page).</p>
+
+        <div class="projects-grid">
+          <div class="product card">
+            <h3>Portfolio Website</h3>
+            <p class="meta">Multi-page style sections (Home, About, Projects, Contact). Responsive.</p>
+            <div style="margin-top:10px" class="row">
+              <button onclick="showSection('home')">Open</button>
+            </div>
+          </div>
+
+          <div class="product card">
+            <h3>To-Do / Notes App</h3>
+            <p class="meta">Add tasks/notes, save to LocalStorage, complete & delete.</p>
+            <div style="margin-top:10px" class="row">
+              <button onclick="showSection('todo')">Open</button>
+            </div>
+          </div>
+
+          <div class="product card">
+            <h3>Product Listing</h3>
+            <p class="meta">Filter by category, sort by price or rating.</p>
+            <div style="margin-top:10px" class="row">
+              <button onclick="showSection('products')">Open</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      
+      <section id="contact" class="section">
+        <h2>Contact</h2>
+        <p class="meta">You can contact me at <strong>email@example.com</strong> or use the form below (demo only).</p>
+
+        <form onsubmit="event.preventDefault(); alert('Message sent (demo)');" style="max-width:700px;display:grid;gap:8px">
+          <input type="text" placeholder="Your name" required />
+          <input type="email" placeholder="Your email" required />
+          <textarea rows="5" placeholder="Message" required></textarea>
+          <div style="display:flex;gap:8px">
+            <button type="submit">Send</button>
+            <button type="button" class="ghost" onclick="alert('Demo: not actually sending')">Cancel</button>
+          </div>
+        </form>
+      </section>
+
+      
+      <section id="todo" class="section">
+        <h2>To-Do / Notes App</h2>
+        <div class="todo-app">
+          <div class="controls">
+            <input id="taskTitle" type="text" placeholder="Title (required)" style="flex:2" />
+            <select id="priority" style="width:120px">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+            <button id="addTaskBtn">Add</button>
+            <button id="clearAllBtn" class="ghost">Clear All</button>
+          </div>
+
+          <input id="searchTask" type="text" placeholder="Search tasks..." style="margin-bottom:8px" />
+
+          <ul id="taskList" class="list"></ul>
+        </div>
+      </section>
+
+      
+      <section id="products" class="section">
+        <h2>Product Listing</h2>
+
+        <div class="row" style="margin-top:8px">
+          <label style="display:flex;align-items:center;gap:8px">
+            Category:
+            <select id="filterCat">
+              <option value="all">All</option>
+            </select>
+          </label>
+
+          <label style="display:flex;align-items:center;gap:8px">
+            Sort:
+            <select id="sortBy">
+              <option value="price-asc">Price: Low → High</option>
+              <option value="price-desc">Price: High → Low</option>
+              <option value="rating-desc">Rating: High → Low</option>
+            </select>
+          </label>
+
+          <input id="searchProduct" type="text" placeholder="Search product..." style="flex:1" />
+        </div>
+
+        <div id="productContainer" class="products-grid"></div>
+      </section>
+    </main>
+
+    <footer>
+      <small>© 2025 Your Name • Built for ApexPlanet Task 4</small>
+    </footer>
+  </div>
+
+<script>
+
+const navLinks = document.querySelectorAll('#nav a');
+function showSection(id){
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById(id);
+  if(el) el.classList.add('active');
+  navLinks.forEach(a => a.classList.toggle('active', a.dataset.target === id));
+  
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+navLinks.forEach(a => {
+  a.addEventListener('click', (e)=>{
+    e.preventDefault();
+    showSection(a.dataset.target);
+  });
+});
+
+
+const taskTitle = document.getElementById('taskTitle');
+const priority = document.getElementById('priority');
+const addTaskBtn = document.getElementById('addTaskBtn');
+const clearAllBtn = document.getElementById('clearAllBtn');
+const taskListEl = document.getElementById('taskList');
+const searchTask = document.getElementById('searchTask');
+
+let tasks = JSON.parse(localStorage.getItem('apex_tasks') || '[]');
+
+function saveTasks(){ localStorage.setItem('apex_tasks', JSON.stringify(tasks)); }
+function renderTasks(filterText=''){
+  taskListEl.innerHTML = '';
+  const filtered = tasks.filter(t => (t.title + ' ' + t.note).toLowerCase().includes(filterText.toLowerCase()));
+  if(filtered.length === 0){
+    taskListEl.innerHTML = '<li style="background:transparent;color:var(--muted)">No tasks yet</li>';
+    return;
+  }
+  filtered.forEach((t, i) => {
+    const li = document.createElement('li');
+    const left = document.createElement('div');
+    left.style.flex='1';
+    left.innerHTML = `<div style="font-weight:600">${escapeHtml(t.title)} <small style="color:var(--muted);font-weight:500">[${t.priority}]</small></div>
+                      <div class="meta">${escapeHtml(t.note || '')}</div>
+                      <div class="meta">Created: ${new Date(t.created).toLocaleString()}</div>`;
+    const right = document.createElement('div');
+    right.style.display='flex'; right.style.gap='8px';
+    const doneBtn = document.createElement('button'); doneBtn.textContent = t.done ? 'Undo' : 'Done';
+    const editBtn = document.createElement('button'); editBtn.textContent='Edit';
+    const delBtn = document.createElement('button'); delBtn.textContent='Delete';
+    doneBtn.onclick = () => { tasks[i].done = !tasks[i].done; saveTasks(); renderTasks(searchTask.value); };
+    delBtn.onclick = () => { if(confirm('Delete this task?')){ tasks.splice(i,1); saveTasks(); renderTasks(searchTask.value);} };
+    editBtn.onclick = () => {
+      const newTitle = prompt('Edit title', t.title);
+      if(newTitle !== null) { tasks[i].title = newTitle.trim() || t.title; const newNote = prompt('Edit note', t.note || ''); if(newNote !== null) tasks[i].note = newNote; saveTasks(); renderTasks(searchTask.value); }
+    };
+    right.appendChild(doneBtn); right.appendChild(editBtn); right.appendChild(delBtn);
+    if(t.done) { li.style.opacity = '0.6'; li.style.textDecoration = 'line-through'; }
+    li.appendChild(left); li.appendChild(right);
+    taskListEl.appendChild(li);
+  });
+}
+
+addTaskBtn.addEventListener('click', ()=>{
+  const title = taskTitle.value.trim();
+  if(!title){ alert('Title required'); taskTitle.focus(); return; }
+  const task = { title, note:'', priority: priority.value, created: new Date().toISOString(), done:false };
+  tasks.unshift(task);
+  saveTasks(); renderTasks(searchTask.value);
+  taskTitle.value=''; priority.value='medium';
+});
+clearAllBtn.addEventListener('click', ()=>{
+  if(confirm('Clear all tasks?')){ tasks = []; saveTasks(); renderTasks(); }
+});
+searchTask.addEventListener('input', ()=> renderTasks(searchTask.value));
+renderTasks();
+
+
+const products = [
+  {id:1, name:"Smartphone X1", category:"electronics", price:499, rating:4.5},
+  {id:2, name:"Laptop Pro 14", category:"electronics", price:1299, rating:4.8},
+  {id:3, name:"Running Shoes", category:"fashion", price:79, rating:4.3},
+  {id:4, name:"Denim Jacket", category:"fashion", price:59, rating:4.1},
+  {id:5, name:"Wireless Headphones", category:"electronics", price:149, rating:4.4},
+  {id:6, name:"Coffee Mug", category:"home", price:12, rating:4.0}
+];
+
+const filterCat = document.getElementById('filterCat');
+const sortBy = document.getElementById('sortBy');
+const productContainer = document.getElementById('productContainer');
+const searchProduct = document.getElementById('searchProduct');
+
+function populateCategories(){
+  const cats = Array.from(new Set(products.map(p=>p.category)));
+  cats.forEach(c => {
+    const opt = document.createElement('option'); opt.value=c; opt.textContent = capitalize(c);
+    filterCat.appendChild(opt);
+  });
+}
+function displayProducts(list){
+  productContainer.innerHTML = '';
+  if(list.length === 0){ productContainer.innerHTML = '<div style="color:var(--muted)">No products found</div>'; return; }
+  list.forEach(p=>{
+    const d = document.createElement('div'); d.className='product';
+    d.innerHTML = `<div class="title">${escapeHtml(p.name)}</div>
+                   <div class="meta">Category: ${escapeHtml(p.category)}</div>
+                   <div style="margin-top:8px;display:flex;justify-content:space-between;align-items:center">
+                     <div><strong>$${p.price.toFixed(2)}</strong> • <span class="meta">★ ${p.rating}</span></div>
+                     <div><button onclick="addToCart(${p.id})">Add</button></div>
+                   </div>`;
+    productContainer.appendChild(d);
+  });
+}
+
+function addToCart(id){ alert('Demo: add product id '+id); }
+
+function updateProducts(){
+  let list = [...products];
+  const cat = filterCat.value;
+  if(cat !== 'all') list = list.filter(p => p.category === cat);
+  const q = searchProduct.value.trim().toLowerCase();
+  if(q) list = list.filter(p => (p.name + ' ' + p.category).toLowerCase().includes(q));
+  const s = sortBy.value;
+  if(s === 'price-asc') list.sort((a,b)=>a.price-b.price);
+  if(s === 'price-desc') list.sort((a,b)=>b.price-a.price);
+  if(s === 'rating-desc') list.sort((a,b)=>b.rating-b.rating ? b.rating-a.rating : a.price-b.price);
+  displayProducts(list);
+}
+
+populateCategories();
+updateProducts();
+filterCat.addEventListener('change', updateProducts);
+sortBy.addEventListener('change', updateProducts);
+searchProduct.addEventListener('input', updateProducts);
+
+
+function escapeHtml(unsafe) {
+  if(!unsafe && unsafe !== 0) return '';
+  return String(unsafe)
+    .replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+    .replaceAll('"','&quot;').replaceAll("'",'&#039;');
+}
+function capitalize(s){ return s && s[0].toUpperCase()+s.slice(1); }
+
+
+(function(){
+  const hash = location.hash.replace('#','');
+  if(hash && document.getElementById(hash)) showSection(hash);
+  window.addEventListener('hashchange', ()=> {
+    const h = location.hash.replace('#','');
+    if(h && document.getElementById(h)) showSection(h);
+  });
+})();
+</script>
+</body>
+</html>
